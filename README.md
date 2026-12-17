@@ -1,12 +1,12 @@
 # KUgentica — Flutter モバイルアプリ
 
-[日本語版 README](./README.ja.md) | [한국어 원본](./README.ko.md)
+[한국어 원본](./README.ko.md)
 
 韓国の若者向け政策情報を検索し、AIチャットボットへの相談や申請日程の管理を行うモバイルアプリです。2025年オープンソース開発者コンテストで開発した「청년알리미E」のフロントエンドを担当するリポジトリです。
 
 > ※ 本リポジトリは開発当時の成果物を紹介するものです。外部APIやクラウドサービスの稼働状況によっては、現在そのまま動作しない場合があります。
 
-[プロジェクト全体の紹介（日本語）](https://github.com/KUgentica/.github/blob/main/profile/README.ja.md) | [デモ動画](https://youtu.be/ITibEvvmX4c)
+[プロジェクト全体の紹介（日本語）](https://github.com/KUgentica/.github/blob/main/profile/README.md) | [デモ動画](https://youtu.be/ITibEvvmX4c)
 
 ## 主な機能
 
