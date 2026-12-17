@@ -1,92 +1,80 @@
-# 청년알리미E - Flutter 앱
+# KUgentica — Flutter モバイルアプリ
 
-[日本語版 README](./README.ja.md)
+[日本語版 README](./README.ja.md) | [한국어 원본](./README.ko.md)
 
-청년들을 위한 정책 정보와 일정 관리 앱입니다.
+韓国の若者向け政策情報を検索し、AIチャットボットへの相談や申請日程の管理を行うモバイルアプリです。2025年オープンソース開発者コンテストで開発した「청년알리미E」のフロントエンドを担当するリポジトリです。
 
-## 🚀 주요 기능
+> ※ 本リポジトリは開発当時の成果物を紹介するものです。外部APIやクラウドサービスの稼働状況によっては、現在そのまま動作しない場合があります。
 
-### 📅 캘린더
-- 월별 캘린더 뷰
-- 일정 추가/삭제 (스와이프로 삭제)
-- 오늘의 일정 목록
+[プロジェクト全体の紹介（日本語）](https://github.com/KUgentica/.github/blob/main/profile/README.ja.md) | [デモ動画](https://youtu.be/ITibEvvmX4c)
 
-### ⭐ 즐겨찾기
-- 정책 정보 북마크
-- 상세 정보 보기
-- 즐겨찾기 토글 기능
+## 主な機能
 
-### 🤖 AI 챗봇
-- 정책 문의 AI 어시스턴트
-- 실시간 대화 기능
-- 추천 질문 버튼
+| 画面・機能 | 内容 |
+| --- | --- |
+| ホーム・政策一覧 | 政策情報やおすすめ制度の表示、カテゴリ別の閲覧 |
+| 検索・詳細 | キーワード検索、申請期間・条件・リンクの表示、関連政策の保存 |
+| お気に入り | 政策や若者支援センターの保存・削除、ピン留め、検索 |
+| カレンダー | 保存した政策の申請締切を月ごとに表示 |
+| AIチャットボット | WebSocketによる質問・回答、政策カードやセンター情報の表示、会話履歴の管理 |
+| アカウント | 会員登録、ログイン、プロフィール設定、メールアドレス重複確認 |
+| 通知 | Firebase Cloud Messagingの通知許可・端末トークン登録 |
 
-## 🎨 UI/UX 특징
+## 使用技術
 
-- **모던한 디자인**: Material Design 3 적용
-- **애니메이션**: 부드러운 탭 전환 애니메이션
-- **특별한 하단 네비게이션**: 중앙 챗봇 버튼이 튀어나오는 디자인
-- **반응형 레이아웃**: 다양한 화면 크기 지원
+- Flutter / Dart（SDK 3.8.1以上の3.x系）
+- Material Design 3
+- HTTP / REST API（http）
+- WebSocket（web_socket_channel）
+- SharedPreferences
+- Firebase Core / Firebase Cloud Messaging
+- geolocator、flutter_markdown、flutter_linkify、url_launcher
 
-## 🛠 기술 스택
+## システム構成
 
-- **Flutter**: 3.x
-- **Dart**: 최신 버전
-- **HTTP**: API 통신
-- **Material Design**: UI 컴포넌트
-
-## 📱 화면 구성
-
-1. **홈 화면** (준비 중)
-2. **즐겨찾기**: 정책 북마크 관리
-3. **챗봇**: AI 정책 상담
-4. **캘린더**: 일정 관리
-5. **더보기** (준비 중)
-
-## 🚀 실행 방법
-
-```bash
-# 의존성 설치
-flutter pub get
-
-# 앱 실행
-flutter run
+```mermaid
+flowchart TD
+    UI["Flutter UI"] --> PS["PolicyService / CenterApiService"]
+    UI --> BS["BookmarkService"]
+    UI --> AS["AuthService"]
+    PS -->|REST API| S["Spring Boot"]
+    BS -->|REST API| S
+    AS -->|REST API| S
+    UI --> C["ChatBotScreen"]
+    C -->|WebSocket| N["Node.js AIサーバー"]
+    UI --> F["FirebaseApi"]
+    F -->|FCMトークン登録| S
+    S -.->|プッシュ通知| UI
 ```
 
-## 📁 프로젝트 구조
+## 主なソース構成
 
-```
-lib/
-├── main.dart              # 앱 진입점
-├── calendar.dart          # 캘린더 화면
-├── bookmark.dart          # 즐겨찾기 화면
-└── chatbot_screen.dart    # 챗봇 화면
-```
+| ファイル・ディレクトリ | 役割 |
+| --- | --- |
+| `lib/main.dart` | アプリ起動・Firebase初期化・画面ルーティング |
+| `lib/home.dart`, `lib/list.dart`, `lib/search.dart`, `lib/detail.dart` | 政策の閲覧・検索・詳細表示 |
+| `lib/bookmark.dart`, `lib/calendar.dart` | お気に入りとカレンダー |
+| `lib/chatbot_screen.dart` | WebSocket通信、チャット画面、会話履歴、位置情報連携 |
+| `lib/login.dart`, `lib/signup.dart`, `lib/onboarding_screen.dart` | 認証・初期設定画面 |
+| `lib/services/` | 認証・政策・センター・お気に入り・通知API |
+| `lib/models/` | 政策・センター・お気に入り・カレンダーのデータモデル |
+| `lib/pages/`, `lib/widgets/` | アカウント関連画面、共通UI部品 |
 
-## 🎯 주요 구현 사항
+## 工夫した点
 
-- ✅ 캘린더 UI 및 기능
-- ✅ 북마크 시스템
-- ✅ AI 챗봇 인터페이스
-- ✅ 하단 네비게이션 애니메이션
-- ✅ 화면 간 네비게이션
-- ✅ 이벤트 삭제 기능 (스와이프)
-- ✅ 즐겨찾기 토글 기능
+### 政策検索とAPI連携
 
-## 🔮 향후 계획
+サーバーから取得した政策情報をモデルに変換し、検索結果・詳細画面・お気に入りで共通して扱う構成にしました。検索文字列はURLエンコードしてAPIへ送信し、申請期間の情報から締切表示を整えています。
 
-- [ ] 홈 화면 구현
-- [ ] 더보기 화면 구현
-- [ ] 데이터베이스 연동
-- [ ] 푸시 알림 기능
-- [ ] 사용자 인증 시스템
+### お気に入りとカレンダーの連携
 
-## 📄 라이선스
+政策保存時に政策ID、タイトル、説明、申請締切をサーバーに送信します。サーバーで管理されたカレンダー情報を取得して月別に表示し、お気に入りの登録・削除とスケジュール管理を連携させています。
 
-이 프로젝트는 MIT 라이선스 하에 배포됩니다.
+### AIチャットボットとのリアルタイム通信
 
----
+WebSocketでNode.jsサーバーと接続し、接続切断時の再接続処理を実装しています。テキストに加え、構造化された政策・センター情報を画面に表示し、会話履歴はREST APIを通じて保存・取得します。
 
-**개발자**: Flutter 개발팀  
-**버전**: 1.0.0  
-**최종 업데이트**: 2025년 8월
+## 関連リポジトリ
+
+- [Spring Boot REST API](https://github.com/KUgentica/spring)
+- [Node.js AIチャットボット](https://github.com/KUgentica/Node.js)
